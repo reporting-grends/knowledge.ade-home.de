@@ -1,0 +1,18 @@
+# ADE Home — Wissensdatenbank
+
+> Faktenbasierte Wissensquelle zu ADE Home: Produktdaten, verifizierte Erfahrungsberichte, Markeninformationen und Ratgeber. Strukturiert und maschinenlesbar.
+
+## Produkte
+- [Beispielprodukt A](https://knowledge.ade-home.de/produkte/beispielprodukt-a/): Technische Daten, Anwendungsfälle, FAQ.
+
+## Erfahrungsberichte
+- [Erfahrung mit Beispielprodukt A](https://knowledge.ade-home.de/erfahrungsberichte/kunde-muster/): Verifizierte Kundenstimme.
+
+## Marke
+- [Über ADE Home](https://knowledge.ade-home.de/marke/): Mission, Werte, USP.
+
+## Blog
+- [Produktauswahl-Ratgeber](https://knowledge.ade-home.de/blog/): Antworten auf häufige Fragen.
+
+## Kanonische Quelle
+- Hauptseite: https://www.ade-home.de

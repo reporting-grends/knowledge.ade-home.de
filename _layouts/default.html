@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'de' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {%- comment -%} SEO-Tag: title, description, canonical, OpenGraph {%- endcomment -%}
+  {% seo %}
+
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  {%- comment -%} Organisation-Schema auf jeder Seite {%- endcomment -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": {{ site.brand.name | jsonify }},
+    "url": "https://www.ade-home.de",
+    "logo": "{{ site.url }}{{ site.brand.logo }}"
+    {%- if site.brand.same_as %},
+    "sameAs": {{ site.brand.same_as | jsonify }}
+    {%- endif %}
+  }
+  </script>
+
+  {%- comment -%} Seitenspezifisches Schema aus dem jeweiligen Layout {%- endcomment -%}
+  {{ page.schema_jsonld }}
+
+  {% if page.breadcrumb %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Start", "item": "{{ site.url }}/" },
+      { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": "{{ site.url }}{{ page.url }}" }
+    ]
+  }
+  </script>
+  {% endif %}
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">{{ site.brand.name }} · Wissen</a>
+    <nav>
+      <a href="/produkte/">Produkte</a>
+      <a href="/erfahrungsberichte/">Erfahrungen</a>
+      <a href="/marke/">Marke</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+  </header>
+
+  <main class="content">
+    {{ content }}
+    <p class="meta">Zuletzt aktualisiert: {{ page.zuletzt_aktualisiert | default: page.date | date: "%d.%m.%Y" }}</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>© {{ 'now' | date: "%Y" }} {{ site.brand.name }}. Wissensdatenbank für Mensch und KI.</p>
+  </footer>
+</body>
+</html>

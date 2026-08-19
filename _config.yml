@@ -1,0 +1,46 @@
+# ADE Home — Wissensdatenbank (KI-optimiert)
+title: "ADE Home Wissen"
+description: "Produktwissen, Erfahrungsberichte und Markeninformationen von ADE Home – strukturiert und maschinenlesbar."
+url: "https://knowledge.ade-home.de"
+baseurl: ""
+lang: de
+
+brand:
+  name: "ADE Home"
+  legal_name: "ADE Home"
+  logo: "/assets/images/logo.png"
+  same_as:
+    - "https://www.ade-home.de"
+    # - "https://www.linkedin.com/company/..."
+    # - "https://www.wikidata.org/wiki/..."
+
+author:
+  name: "ADE Home Redaktion"
+
+# Kein Theme — eigene Layouts unter _layouts/
+theme: null
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+# Blog-Posts unter /blog/
+permalink: /blog/:title/
+
+defaults:
+  - scope: { path: "produkte", type: "pages" }
+    values: { layout: "produkt" }
+  - scope: { path: "erfahrungsberichte", type: "pages" }
+    values: { layout: "testimonial" }
+  - scope: { path: "marke", type: "pages" }
+    values: { layout: "marke" }
+  - scope: { path: "", type: "posts" }
+    values: { layout: "artikel" }
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - PLAN.md
+  - vendor

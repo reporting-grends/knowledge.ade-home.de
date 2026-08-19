@@ -1,0 +1,28 @@
+---
+layout: default
+breadcrumb: true
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": {{ page.title | jsonify }},
+  "mainEntity": {
+    "@type": "Organization",
+    "name": {{ site.brand.name | jsonify }},
+    "url": "https://www.ade-home.de",
+    "logo": "{{ site.url }}{{ site.brand.logo }}"
+    {%- if site.brand.same_as %},
+    "sameAs": {{ site.brand.same_as | jsonify }}
+    {%- endif %}
+    {%- if page.gegruendet %},
+    "foundingDate": {{ page.gegruendet | jsonify }}
+    {%- endif %}
+  }
+}
+</script>
+
+<article class="marke">
+  <h1>{{ page.title }}</h1>
+  {{ content }}
+</article>

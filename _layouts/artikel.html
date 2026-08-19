@@ -1,0 +1,27 @@
+---
+layout: default
+breadcrumb: true
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | default: page.excerpt | strip_html | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.zuletzt_aktualisiert | default: page.date | date_to_xmlschema }}",
+  "author": { "@type": "Person", "name": {{ page.author | default: site.author.name | jsonify }} },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site.brand.name | jsonify }},
+    "logo": { "@type": "ImageObject", "url": "{{ site.url }}{{ site.brand.logo }}" }
+  },
+  "mainEntityOfPage": "{{ site.url }}{{ page.url }}"
+}
+</script>
+
+<article class="artikel">
+  <h1>{{ page.title }}</h1>
+  <p class="byline">Von {{ page.author | default: site.author.name }} · {{ page.date | date: "%d.%m.%Y" }}</p>
+  {{ content }}
+</article>

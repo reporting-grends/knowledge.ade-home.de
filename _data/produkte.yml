@@ -1,0 +1,9 @@
+# Zentrale Produktdaten (Single Source of Truth).
+# Kann für Übersichtsseiten oder Konsistenzprüfung genutzt werden.
+- sku: "ADE-A-001"
+  name: "Beispielprodukt A"
+  kategorie: "Kategorie"
+  preis: "199.00"
+  waehrung: "EUR"
+  verfuegbarkeit: "InStock"
+  url: "/produkte/beispielprodukt-a/"
